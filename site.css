@@ -79,3 +79,6 @@ html:not(.mo-js) .case-dialog:target { display: block; position: fixed; inset: 0
 
 /* no double-tap zoom wait on controls */
 :is(a, button, summary, select, label) { touch-action: manipulation; }
+
+/* Small laptops (1024 to 1279): the hero panel takes seven columns, so "Performance" fits on one line */
+@media (min-width: 1024px) and (max-width: 1279px) { .hero--photo .hero__text { width: calc(58.333% - var(--gutter) / 2); } }
