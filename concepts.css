@@ -1,0 +1,81 @@
+/* Concept pages B and C only (concept-b.html, concept-c.html): the few helpers their dealt layouts
+   need on top of system.css and site.css. Not part of the built site (build.mjs never copies it). */
+
+/* B: the five steps in one row, each under a rule */
+.steps-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); margin: 0; padding: 0; list-style: none; }
+.steps-row > li { display: grid; gap: var(--s-2); align-content: start; padding-top: var(--s-4); border-top: 1px solid var(--line-strong); }
+.steps-row__name { font: var(--display-weight) var(--t-h3)/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
+@media (max-width: 1023px) { .steps-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .steps-row { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); } }
+
+/* B: the developing photograph as a wide strip under the steps */
+.develop--wide { height: clamp(220px, 30svh, 300px); margin-top: var(--s-6); }
+@media (max-width: 1023px) { .develop--wide { height: auto; aspect-ratio: 16 / 9; margin-top: var(--s-6); } }
+
+/* B: the client's bolt beside the name set large in the dark footer */
+.footer__mark { gap: var(--s-3); white-space: nowrap; }
+.footer__mark .brand-mark { width: 40px; height: 40px; flex: none; }
+@media (max-width: 639px) { .footer__mark .brand-mark { width: 30px; height: 30px; } }
+
+/* C: the hero's four facts set large, the figure above its label */
+.hero--statement .hero__facts dd { order: 1; font: var(--display-weight) var(--t-h2)/1 var(--font-display); letter-spacing: var(--display-tracking); }
+.hero--statement .hero__facts dt { order: 2; font-size: var(--t-small); }
+.hero--statement .hero__facts > div { display: flex; flex-direction: column; gap: var(--s-2); }
+
+/* C: the four industries as side cards, the photograph left of its words, two to a row
+   (a tablet keeps the kit's tile, the photograph over its words) */
+@media (min-width: 1024px), (max-width: 639px) {
+  .tile--side { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); column-gap: var(--s-5); row-gap: var(--s-2); --tile-ratio: 4 / 3; }
+  .tile--side > .tile__media { grid-row: 1 / span 3; }
+}
+@media (max-width: 639px) { .grid > .tile.tile--side { grid-column: 1 / -1; } }
+/* C: the right-hand two turned round (photograph on the right), so the photographs frame the pair */
+@media (min-width: 1024px), (max-width: 639px) {
+  .tile--side.tile--flip { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); }
+  .tile--side.tile--flip > .tile__media { grid-column: 2; grid-row: 1 / span 3; }
+  .tile--side.tile--flip > :not(.tile__media) { grid-column: 1; }
+}
+
+/* C: the process steps stack on a phone (the moment's static rows), two screens tall */
+@media (max-width: 639px) { main > #process[data-moment="pinned-chapters"]:not(.is-live) { min-height: calc(2 * 100lvh); } }
+
+/* C: on a phone the four facts stay, two by two, under the buttons (the blue hero is otherwise half empty) */
+@media (max-width: 639px) { .hero--statement .hero__facts { display: grid; margin-top: var(--s-7); } }
+
+/* B: on a phone the services list and photograph keep their own height (the section grows to hold them) */
+@media (max-width: 639px) {
+  main > #services > .wrap > .grid.fill { flex: none; }
+  #services [data-peek] > .frame--fill { flex: none; height: auto; aspect-ratio: 4 / 3; }
+}
+
+/* B: on a phone the two industry photographs sit side by side, so the section stays one screen */
+@media (max-width: 639px) {
+  #industries > .wrap > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #industries > .wrap > .grid > .frame { grid-column: auto; --ratio: 75% !important; }
+}
+
+/* B: the industry results at the h2 size, so they read as data under the heading */
+#industries .figures dd { font-size: var(--t-h2); }
+
+/* B: on a phone the process is two screens; the office photograph takes the room left under the steps,
+   so the gap to the footer matches the other sections */
+@media (max-width: 639px) {
+  main > #process > .wrap { flex: 1 1 auto; display: flex; flex-direction: column; }
+  #process .develop--wide { flex: 1 1 auto; aspect-ratio: auto; height: auto; min-height: 240px; }
+  #process .develop--wide img { height: 100%; object-fit: cover; }
+}
+
+/* C: the footer's two ways to reach the team, one per line on the address's left edge */
+.footer__reach { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); justify-items: start; }
+
+/* C: on a phone the three process photographs are square, so the two-screen section is filled to the footer */
+@media (max-width: 639px) { #process[data-moment="pinned-chapters"]:not(.is-live) .mo-pc__visual > img { aspect-ratio: 1 / 1; max-height: none; } }
+
+/* C: the closing button keeps its full height (the footer's column otherwise squeezes it to its label) */
+.footer--visit .closing__cta > .btn--xl { flex-shrink: 0; }
+
+/* C: on a phone the footer links sit in two even columns, on the page's left edge and the middle */
+@media (max-width: 639px) {
+  .footer--visit .footer__nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: start; row-gap: var(--s-3); }
+  .footer--visit .footer__nav > .nav__logo { grid-column: 1 / -1; }
+}

@@ -1,0 +1,3 @@
+# Preview build of a redesign: keep it out of search until it is on the client's own domain.
+User-agent: *
+Disallow: /

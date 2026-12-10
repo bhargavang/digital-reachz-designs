@@ -1,0 +1,81 @@
+/* Page CSS shared by the six pages: only what the kit lacks (the client's mark, a row's second line,
+   frame ratios, the case-study panel). Tokens and components come from assets/system.css. */
+
+/* the client's own mark: the bolt on a blue tile */
+.nav__logo .brand-mark { width: 28px; height: 28px; flex: none; }
+@media (max-width: 639px) { .nav__logo .brand-mark { width: 24px; height: 24px; } }
+
+/* a row's second line: body size, in ink */
+.rows__name small { display: block; margin-top: var(--s-1); font: 400 var(--t-body)/1.5 var(--font-text); color: var(--ink); }
+.rows--spec .rows__value { font: var(--display-weight) var(--t-h3)/1.1 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); }
+
+/* ordered steps: the number beside the name and its line */
+.steps-list .rows__name { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: var(--s-4); align-items: start; }
+.steps-list .rows__name .step-num { grid-row: 1 / span 2; }
+.steps-list .rows__name small { grid-column: 2; }
+
+.section-head + .rows { margin-top: var(--s-7); }
+.after-list { margin-top: var(--s-6); }
+
+/* photograph frames beside a list */
+.frame--photo.ratio-1 { --ratio: 100%; }
+.frame--photo.ratio-43 { --ratio: 75%; }
+.frame--photo.ratio-32 { --ratio: 66.67%; }
+@media (max-width: 639px) { .frame--photo:is(.ratio-1, .ratio-43) { --ratio: 75%; } }
+
+/* the platforms a service runs on: the kit's icon chips, under its list */
+.rows + .ic-chip-row { margin-top: var(--s-6); }
+
+/* contact details beside the form */
+.contact-list { display: grid; gap: var(--s-4); }
+.contact-list dt { font-size: var(--t-label); font-weight: 500; color: var(--muted); }
+.contact-list dd { margin: var(--s-1) 0 0; font-size: var(--t-lead); }
+.form-card { background: var(--g-alt, var(--surface)); padding: var(--s-6); border-radius: var(--r-lg); }
+@media (max-width: 639px) { .form-card { padding: var(--s-5); } }
+.form select, .form textarea { font: inherit; font-size: 16px; }
+.form textarea { min-height: 96px; resize: vertical; }
+.form .bot-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* case studies: the full case opens in a panel on the same page (a <dialog>; :target shows it without script) */
+.case-dialog { width: min(100vw - 32px, 880px); max-width: none; box-sizing: border-box; max-height: min(100svh - 2 * var(--s-6), 920px); padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+.case-dialog::backdrop { background: rgb(14 26 43 / .55); }
+html:not(.mo-js) .case-dialog:target { display: block; position: fixed; inset: 0; margin: auto; z-index: 20; }
+.case-dialog__media { aspect-ratio: 16 / 7; overflow: hidden; }
+.case-dialog__media img { width: 100%; height: 100%; object-fit: cover; }
+.case-dialog__body { padding: var(--s-7); display: grid; gap: var(--s-6); }
+@media (max-width: 639px) { .case-dialog__body { padding: var(--s-5); } }
+.case-dialog__head { display: flex; justify-content: space-between; align-items: start; gap: var(--s-5); }
+.case-dialog__close { flex: none; min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; border-radius: var(--r-sm); border: 1px solid var(--line-strong); background: transparent; color: inherit; cursor: pointer; }
+.case-dialog dl { display: grid; gap: var(--s-5); }
+.case-dialog dt { font-size: var(--t-label); font-weight: 500; color: var(--muted); }
+.case-dialog dd { margin: var(--s-2) 0 0; }
+.case-open { margin-top: var(--s-4); }
+
+/* picture-develops: the section's one photograph on the split's right column, as tall as the text beside it */
+.develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(560px, var(--ly-fit)); }
+.develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+
+/* figures set large in a row list (about, case studies) */
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); }
+.figures dt { order: 2; font-size: var(--t-body); color: var(--muted); margin-top: var(--s-2); }
+.figures dd { order: 1; margin: 0; font: var(--display-weight) var(--t-h1)/1 var(--font-display); letter-spacing: var(--display-tracking); }
+.figures > div { display: flex; flex-direction: column; padding-top: var(--s-5); border-top: 1px solid var(--line); }
+@media (max-width: 1023px) { .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* a sector or case tile's list of what was done */
+.tile .checks, .tile ul.plain { display: grid; gap: var(--s-2); }
+.tile ul.plain li { padding-left: var(--s-4); position: relative; }
+.tile ul.plain li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.figures--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tile ul.plain.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+@media (max-width: 639px) { .tile ul.plain.cols-2 { grid-template-columns: 1fr; } }
+.section-head > .frame { margin-top: var(--s-6); }
+.figures__sector { display: block; margin-bottom: var(--s-2); font-size: var(--t-label); font-weight: 500; letter-spacing: .02em; color: var(--ink); }
+
+/* privacy and credits: one reading column under the header */
+.legal { padding-top: calc(var(--nav, 72px) + var(--s-8)); }
+.legal h2 { font-size: var(--t-h3); margin-top: var(--s-6); }
+
+/* no double-tap zoom wait on controls */
+:is(a, button, summary, select, label) { touch-action: manipulation; }
