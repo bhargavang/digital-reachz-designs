@@ -20,16 +20,22 @@
   document.addEventListener('DOMContentLoaded', label);
 })();
 
-/* Preview only: a switcher between the three design directions on their home pages. */
-document.addEventListener('DOMContentLoaded', function () {
+/* Preview only: a thin strip above the menu bar to switch between design directions A, B and C.
+   The class goes on <html> at once so the taller header is there from the first paint. */
+(function () {
   var page = location.pathname.split('/').pop() || 'index.html';
   var designs = [['A', 'index.html'], ['B', 'concept-b.html'], ['C', 'concept-c.html']];
   if (!designs.some(function (d) { return d[1] === page; })) return;
-  var nav = document.createElement('nav');
-  nav.className = 'design-switch';
-  nav.setAttribute('aria-label', 'Design directions');
-  nav.innerHTML = '<span>Design</span>' + designs.map(function (d) {
-    return '<a href="' + d[1] + '"' + (d[1] === page ? ' aria-current="page"' : '') + '>' + d[0] + '</a>';
-  }).join('');
-  document.body.appendChild(nav);
-});
+  document.documentElement.classList.add('has-preview');
+  document.addEventListener('DOMContentLoaded', function () {
+    var header = document.querySelector('header.nav');
+    if (!header) return;
+    var bar = document.createElement('nav');
+    bar.className = 'preview-bar';
+    bar.setAttribute('aria-label', 'Design directions');
+    bar.innerHTML = '<span>Design preview</span>' + designs.map(function (d) {
+      return '<a href="' + d[1] + '" aria-label="Design ' + d[0] + '"' + (d[1] === page ? ' aria-current="page"' : '') + '>' + d[0] + '</a>';
+    }).join('');
+    header.insertBefore(bar, header.firstChild);
+  });
+})();

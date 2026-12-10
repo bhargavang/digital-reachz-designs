@@ -9,11 +9,27 @@ html[data-theme="dark"] .theme-toggle svg { transform: rotate(180deg); }
 html[data-theme="dark"] .brand-mark, .ground-inverse .brand-mark { color: var(--ink); }
 @media (prefers-reduced-motion: no-preference) { .theme-toggle svg { transition: transform .3s ease; } }
 
-/* Preview only: the A / B / C design switcher */
-.design-switch { position: fixed; left: 16px; bottom: 16px; z-index: 90; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: #0e1a2b; color: #fff; font: 500 14px/1 system-ui, sans-serif; box-shadow: 0 6px 20px rgb(0 0 0 / .25); }
-.design-switch span { padding: 0 8px 0 10px; opacity: .75; }
-.design-switch a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; color: #fff; text-decoration: none; }
-.design-switch a:hover { background: rgb(255 255 255 / .14); }
-.design-switch a[aria-current] { background: #f7b916; color: #0e1a2b; }
-.design-switch a:focus-visible { outline: 2px solid #f7b916; outline-offset: 2px; }
-@media (max-width: 639px) { .design-switch { bottom: 84px; left: 12px; } }
+/* Preview only: the A / B / C strip above the menu bar; the header grows by its height, so nothing sits under it */
+html.has-preview { --preview: 34px; --nav: calc(72px + var(--preview)); }
+@media (max-width: 639px) { html.has-preview { --nav: calc(56px + var(--preview)); } }
+html.has-preview .nav { display: flex; flex-direction: column; }
+html.has-preview .nav > .nav__bar, html.has-preview .nav > .wrap { flex: 1 1 auto; height: auto; min-height: 0; }
+.preview-bar { flex: none; height: var(--preview); display: flex; align-items: center; justify-content: center; gap: 4px; background: var(--ink); color: var(--bg); font: 500 13px/1 var(--font-text); }
+.preview-bar span { margin-right: 8px; opacity: .8; }
+.preview-bar a { display: grid; place-items: center; min-width: 28px; height: 26px; padding: 0 6px; border-radius: 6px; color: inherit; font-weight: 600; text-decoration: none; }
+.preview-bar a:hover { background: color-mix(in oklab, var(--bg) 18%, transparent); }
+.preview-bar a[aria-current] { background: #f7b916; color: #0e1a2b; }
+.preview-bar a:focus-visible { outline: 2px solid #f7b916; outline-offset: 1px; }
+
+/* Short laptop screens (1280 wide or more but under 900 tall): a section or the footer grows past its screen
+   rather than let its content run into the next one; where the content fits, it stays exactly one screen */
+@media (min-width: 1280px) {
+  main > :is(section, .section):not(.hero, .section--hero):not(.is-live), footer.closing {
+    height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
+    display: flex; flex-direction: column;
+  }
+  main > :is(section, .section):not(.hero, .section--hero):not(.is-live) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+}
+
+/* The big closing button keeps its full height in every footer (a short footer column otherwise squeezes it) */
+.closing__cta > .btn--xl { flex-shrink: 0; }
