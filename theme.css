@@ -8,3 +8,12 @@ html[data-theme="dark"] .theme-toggle svg { transform: rotate(180deg); }
 .brand-mark { color: #13364f; }
 html[data-theme="dark"] .brand-mark, .ground-inverse .brand-mark { color: var(--ink); }
 @media (prefers-reduced-motion: no-preference) { .theme-toggle svg { transition: transform .3s ease; } }
+
+/* Preview only: the A / B / C design switcher */
+.design-switch { position: fixed; left: 16px; bottom: 16px; z-index: 90; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: #0e1a2b; color: #fff; font: 500 14px/1 system-ui, sans-serif; box-shadow: 0 6px 20px rgb(0 0 0 / .25); }
+.design-switch span { padding: 0 8px 0 10px; opacity: .75; }
+.design-switch a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; color: #fff; text-decoration: none; }
+.design-switch a:hover { background: rgb(255 255 255 / .14); }
+.design-switch a[aria-current] { background: #f7b916; color: #0e1a2b; }
+.design-switch a:focus-visible { outline: 2px solid #f7b916; outline-offset: 2px; }
+@media (max-width: 639px) { .design-switch { bottom: 84px; left: 12px; } }

@@ -19,3 +19,17 @@
   });
   document.addEventListener('DOMContentLoaded', label);
 })();
+
+/* Preview only: a switcher between the three design directions on their home pages. */
+document.addEventListener('DOMContentLoaded', function () {
+  var page = location.pathname.split('/').pop() || 'index.html';
+  var designs = [['A', 'index.html'], ['B', 'concept-b.html'], ['C', 'concept-c.html']];
+  if (!designs.some(function (d) { return d[1] === page; })) return;
+  var nav = document.createElement('nav');
+  nav.className = 'design-switch';
+  nav.setAttribute('aria-label', 'Design directions');
+  nav.innerHTML = '<span>Design</span>' + designs.map(function (d) {
+    return '<a href="' + d[1] + '"' + (d[1] === page ? ' aria-current="page"' : '') + '>' + d[0] + '</a>';
+  }).join('');
+  document.body.appendChild(nav);
+});
